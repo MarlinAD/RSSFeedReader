@@ -1,50 +1,84 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: template placeholders -> 1.0.0
+- Modified principles: entire constitution replaced the placeholder scaffold
+- Added sections: Project Constraints and Development Workflow
+- Removed sections: none
+- Follow-up TODOs: Ratification date is unknown
+-->
+
+# RSS Feed Reader Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Security and Safe External Content
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The application MUST treat URLs, feed data, configuration values, and rendered content as
+untrusted input. API endpoints MUST validate request data, backend CORS MUST allow only the
+configured frontend origin, and the frontend MUST not contain credentials or secrets. When rich
+HTML is introduced, it MUST be sanitized before display. Network operations MUST use timeouts and
+bounded retries, and failures MUST be returned as safe, user-appropriate error responses.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Maintainable Separation of Concerns
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+The ASP.NET Core Web API and Blazor WebAssembly projects MUST preserve their separate
+responsibilities: the backend owns data access and feed operations, while the frontend owns user
+interaction and presentation. Runtime configuration MUST come from `appsettings.json`, launch
+settings, or environment configuration rather than duplicated constants. Shared models and
+contracts MUST use explicit names and remain independent of UI-only state.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Testable and High-Quality Code
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Production behavior MUST be covered by focused automated tests before changes are declared
+complete. Add unit tests for validation and data transformations and integration tests for API
+contracts and frontend-backend communication. Builds MUST complete without warnings promoted to
+errors or routing conflicts, and public behavior MUST include observable success and failure paths.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Operational Clarity and Reproducible Setup
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Backend and frontend configuration MUST use the documented localhost ports consistently across
+launch settings and frontend API configuration. Developer setup MUST include a clean build and a
+verified backend/frontend connection. Logging MUST capture actionable operational context without
+recording credentials, request secrets, or unnecessary personal data.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Scope Discipline and Incremental Delivery
+
+Feature work MUST implement MVP behavior before Extended-MVP or post-MVP enhancements unless the
+constitution or stakeholder-approved scope changes. The MVP MUST provide add-subscription and
+list-subscription behavior with in-memory storage and no feed fetching, parsing, or persistence.
+New dependencies and infrastructure MUST be justified only when required for the active scope.
+
+## Project Constraints
+
+- The current architecture MUST use ASP.NET Core Web API for the backend and Blazor WebAssembly
+  for the frontend.
+- The MVP MUST remain cross-platform and run locally on Windows, macOS, and Linux.
+- The MVP MUST not require a database, HTTP feed client, feed parsing library, background polling,
+  or removal/persistence behavior.
+- Configuration MUST keep backend and frontend ports aligned and CORS restricted to the configured
+  frontend origin.
+- Template demo pages and routes MUST be removed and routing MUST be verified before MVP feature
+  implementation begins.
+
+## Development Workflow
+
+- Specifications MUST identify the MVP scope separately from deferred features.
+- Plans MUST document architecture decisions, configuration, tests, and scope boundaries.
+- Implementation tasks MUST be ordered so foundational setup, cleanup, and routing verification
+  occur before feature implementation.
+- Changes MUST pass the relevant unit, integration, build, and local smoke checks before merge.
+- Security-sensitive or externally exposed behavior MUST receive an explicit review for validation,
+  error handling, configuration, and data exposure.
+- Constitution amendments require an update to this document, a semantic version bump, and a
+  sync impact report describing affected principles and sections.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes informal conventions and project preferences. A change is a PATCH for
+wording or clarification, a MINOR for a new or materially expanded principle or section, and a
+MAJOR for removal or incompatible redefinition of existing principles. All implementation plans,
+reviews, and specifications MUST demonstrate compliance with the current principles. Deviations
+require documented rationale and approval before implementation.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): unknown adoption date |
+**Last Amended**: 2026-12-10
