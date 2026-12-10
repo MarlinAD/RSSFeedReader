@@ -1,0 +1,18 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio and .NET user state
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Local tooling
+.idea/
+.vscode/
+*.tmp
+*.swp
+Thumbs.db
+.DS_Store

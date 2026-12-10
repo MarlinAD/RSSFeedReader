@@ -1,0 +1,62 @@
+@page "/"
+@inject SubscriptionApiClient Api
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<form @onsubmit="HandleAddAsync" @onsubmit:preventDefault="true">
+    <label for="feed-url">Feed URL</label>
+    <div class="input-group">
+        <input id="feed-url" class="form-control" @bind="_urlText" />
+        <button class="btn btn-primary" type="submit">Add subscription</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(_message))
+{
+    <p role="@(_hasError ? "alert" : "status")">@_message</p>
+}
+
+<h2>Your feeds</h2>
+@if (_subscriptions.Count == 0)
+{
+    <p>No subscriptions yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (SubscriptionDto subscription in _subscriptions)
+        {
+            <li @key="subscription.Id">@subscription.UrlText</li>
+        }
+    </ul>
+}
+
+@code {
+    private List<SubscriptionDto> _subscriptions = [];
+    private string _urlText = string.Empty;
+    private string _message = string.Empty;
+    private bool _hasError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _subscriptions = (await Api.GetAllAsync()).ToList();
+    }
+
+    private async Task HandleAddAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_urlText))
+        {
+            _hasError = true;
+            _message = "Enter a feed URL before adding a subscription.";
+            return;
+        }
+
+        SubscriptionDto subscription = await Api.AddAsync(_urlText);
+        _subscriptions.Add(subscription);
+        _urlText = string.Empty;
+        _hasError = false;
+        _message = "Subscription added.";
+    }
+}
