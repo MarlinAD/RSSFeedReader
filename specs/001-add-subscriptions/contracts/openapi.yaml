@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: RSS Feed Reader MVP API
+  version: 1.0.0
+paths:
+  /api/subscriptions:
+    get:
+      summary: List in-memory subscriptions
+      responses:
+        "200":
+          description: Current subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subscription"
+    post:
+      summary: Add a subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddSubscriptionRequest"
+      responses:
+        "201":
+          description: Subscription added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+        "400":
+          description: The submitted URL text is empty or contains only whitespace
+components:
+  schemas:
+    AddSubscriptionRequest:
+      type: object
+      required:
+        - urlText
+      properties:
+        urlText:
+          type: string
+          minLength: 1
+    Subscription:
+      type: object
+      required:
+        - id
+        - urlText
+      properties:
+        id:
+          type: integer
+          format: int64
+        urlText:
+          type: string
+          minLength: 1
